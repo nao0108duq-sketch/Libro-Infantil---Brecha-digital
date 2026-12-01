@@ -9,20 +9,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Seleccionamos el espacio de la revista
     const elementoRevista = document.getElementById("book");
+    const contenedorRevista = elementoRevista.parentElement;
+    const anchoPagina = 1376;
+    const altoPagina = 820;
+
+    function ajustarTamanoRevista() {
+        const anchoDisponible = Math.max(1, window.innerWidth - 24);
+        const altoDisponible = Math.max(1, window.innerHeight - 150);
+        const escala = Math.min(
+            1,
+            anchoDisponible / (anchoPagina * 2),
+            altoDisponible / altoPagina
+        );
+
+        contenedorRevista.style.width = `${anchoPagina * 2 * escala}px`;
+        contenedorRevista.style.height = `${altoPagina * escala}px`;
+    }
+
+    ajustarTamanoRevista();
+    window.addEventListener("resize", ajustarTamanoRevista);
 
     // Creamos la revista
     const revista = new St.PageFlip(elementoRevista, {
 
-        // Tamaño de cada página
-        width: 460,
-        height: 620,
+        // Tamaño base de cada página en píxeles
+        width: anchoPagina,
+        height: altoPagina,
 
         // Adaptación al espacio disponible
         size: "stretch",
-        minWidth: 280,
-        maxWidth: 460,
-        minHeight: 320,
-        maxHeight: 620,
+        minWidth: 1,
+        maxWidth: anchoPagina,
+        minHeight: 1,
+        maxHeight: altoPagina,
 
         // Configuración visual
         showCover: true,
