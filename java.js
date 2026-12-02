@@ -57,6 +57,17 @@ document.addEventListener("DOMContentLoaded", function () {
     // Cargamos las páginas en la revista
     revista.loadFromHTML(paginas);
 
+    function centrarPortadas() {
+        const indiceActual = revista.getCurrentPageIndex();
+        const esContraportada = indiceActual >= paginas.length - 2;
+
+        elementoRevista.classList.toggle("portada-centrada", indiceActual === 0);
+        elementoRevista.classList.toggle("contraportada-centrada", esContraportada);
+    }
+
+    centrarPortadas();
+    revista.on("flip", centrarPortadas);
+
     // BOTÓN ANTERIOR
     const botonAnterior = document.getElementById("anterior");
 

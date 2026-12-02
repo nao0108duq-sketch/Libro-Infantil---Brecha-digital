@@ -11,7 +11,7 @@ body {
 
     /* IMAGEN DE FONDO */
     background-color: #fff;
-    background-image: none;
+    background-image: url("assets/fondo.jpeg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -41,6 +41,7 @@ body {
     width: 100%;
     height: auto;
     aspect-ratio: 688 / 205;
+    overflow: hidden;
 
     display: flex;
     justify-content: center;
@@ -50,6 +51,14 @@ body {
 #book {
     width: 100%;
     height: 100%;
+}
+
+#book.portada-centrada .stf__wrapper.--landscape {
+    transform: translateX(-25%);
+}
+
+#book.contraportada-centrada .stf__wrapper.--landscape {
+    transform: translateX(26%);
 }
 
 /* PÁGINAS */
@@ -132,6 +141,76 @@ body {
     height: 100%;
     display: block;
     object-fit: contain;
+}
+
+.portada-animada,
+.contraportada-animada {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.portada-animada {
+    --animate-duration: 2.4s;
+}
+
+.contraportada-animada {
+    --animate-duration: 4s;
+}
+
+.portada-pagina .titulo-portada span,
+.pagina-final .texto-final span {
+    display: inline-block;
+}
+
+.portada-pagina .titulo-portada span {
+    --animate-duration: 3.2s;
+}
+
+.pagina-final .texto-final span {
+    --animate-duration: 3.5s;
+}
+
+.portada-pagina .titulo-portada {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 75%;
+    margin: 0;
+    transform: translate(-50%, -50%);
+    color: #704126;
+    font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+    font-size: clamp(11px, 2.5vw, 30px);
+    line-height: 1.05;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(255, 248, 225, 0.95);
+}
+
+.pagina-final .texto-final {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 75%;
+    transform: translate(-50%, -50%);
+    color: #704126;
+    font-family: "Comic Sans MS", "Trebuchet MS", cursive;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(255, 248, 225, 0.95);
+}
+
+.pagina-final .texto-final h1 {
+    margin: 0;
+    font-size: clamp(34px, 6.5vw, 76px);
+    line-height: 1;
+}
+
+.pagina-final .texto-final p {
+    margin: 0.7em 0 0;
+    font-family: inherit;
+    font-size: clamp(13px, 2.2vw, 26px);
+    line-height: 1.05;
 }
 
 .contenido-imagen .numero {
