@@ -40,7 +40,7 @@ body {
 .revista-contenedor {
     width: 100%;
     height: auto;
-    aspect-ratio: 688 / 205;
+    aspect-ratio: 5 / 3;
     overflow: hidden;
 
     display: flex;

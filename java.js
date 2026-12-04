@@ -10,12 +10,12 @@ document.addEventListener("DOMContentLoaded", function () {
     // Seleccionamos el espacio de la revista
     const elementoRevista = document.getElementById("book");
     const contenedorRevista = elementoRevista.parentElement;
-    const anchoPagina = 1376;
-    const altoPagina = 820;
+    const anchoPagina = 1920;
+    const altoPagina = 1152;
 
     function ajustarTamanoRevista() {
         const anchoDisponible = Math.max(1, window.innerWidth - 24);
-        const altoDisponible = Math.max(1, window.innerHeight - 150);
+        const altoDisponible = Math.max(1, window.innerHeight - 110);
         const escala = Math.min(
             1,
             anchoDisponible / (anchoPagina * 2),
